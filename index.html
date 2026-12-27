@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b7a3b">
 <title>الهبدة المرتدة ⚽</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b7a3b'/%3E%3Ctext x='50%25' y='56%25' font-size='38' text-anchor='middle' dominant-baseline='middle'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--g1:#0b7a3b;--g2:#0e9c4c;--g3:#075c2c;--w:#f7fff9;--y:#ffd23f;--r:#e63946;--b:#1d77ef;--ink:#062b16;--shadow:0 10px 30px #0003}
@@ -104,7 +105,7 @@ img.media{width:100%;max-height:42dvh;object-fit:contain;border-radius:18px;back
       {id:'g001',category:'معلومات عامة',question:'أطول نهر في العالم؟',answer:'النيل',difficulty:'سهل'}
     ];
     let cache = null;
-    async function loadBank(){ if(cache) return cache; const overridden = store.get(BANK, null); if(Array.isArray(overridden) && overridden.length){ cache = overridden; return cache; } try{ const r = await fetch('questions.json'); if(!r.ok) throw 0; cache = await r.json(); }catch{ cache = MINI; toast('مستخدمن بنك اسئلة افتراضي (ممكن تضيف من الإدارة)'); } return cache; }
+    async function loadBank(){ if(cache) return cache; const overridden = store.get(BANK, null); if(Array.isArray(overridden) && overridden.length){ cache = overridden; return cache; } try{ const r = await fetch('questions.json'); if(!r.ok) throw 0; const data = await r.json(); if(!Array.isArray(data) || !data.length) throw 0; cache = data; }catch{ cache = MINI; toast('مستخدمين بنك أسئلة افتراضي (ممكن تضيف من الإدارة)'); } return cache; }
     const getBank = () => cache ?? MINI;
     function saveBank(list){ const clean = list.filter(q => q.id && q.category && q.question && (q.answer || q.word)); cache = clean; store.set(BANK, clean); return clean; }
     function resetBank(){ store.del(BANK); cache = null; return loadBank(); }
@@ -238,13 +239,14 @@ img.media{width:100%;max-height:42dvh;object-fit:contain;border-radius:18px;back
       return s.phase === 'lobby' ? lobbyClient(s) : playerScreen(s);
     }
 
-    function onState(s){ A.state = A.host ? s : s; route(); if(A.host && s.phase !== 'lobby' && s.phase !== 'results') tickTimer(s); }
+    function onState(s){ A.state = s; route(); if(s && s.phase !== 'lobby' && s.phase !== 'results') tickTimer(s); }
 
     function tickTimer(){
       const el = $('#timer'); if(!el) return; clearInterval(A.tickId);
       const draw = () => {
         const s = A.state; if(!s) return;
-        const ms = s.paused ? (s.remainingMs || 0) : Math.max(0, s.deadline - Date.now());
+        const now = Date.now() + (A.host ? 0 : (A.client?.offset || 0));
+        const ms = s.paused ? (s.remainingMs || 0) : Math.max(0, s.deadline - now);
         const node = $('#timer'); if(!node) return clearInterval(A.tickId);
         node.textContent = (ms/1000).toFixed(1) + ' ث';
         node.classList.toggle('danger', ms > 0 && ms < 5000);
@@ -327,12 +329,13 @@ img.media{width:100%;max-height:42dvh;object-fit:contain;border-radius:18px;back
     });
 
     (async () => {
-      await loadBank();
-      const saved = store.get(SESSION, null);
+      route();
       const urlCode = new URLSearchParams(location.search).get('room');
       if(urlCode){ const i = $('#code'); if(i) i.value = urlCode.toUpperCase(); }
+      await loadBank();
+      const saved = store.get(SESSION, null);
 
-      if(saved?.role && !location.hash.includes('manage')){
+      if(saved?.role && !location.hash.includes('manage') && !urlCode){
         try{
           A.session = saved; A.mode = saved.mode || 'referee';
           A.net = new Net();
@@ -345,10 +348,8 @@ img.media{width:100%;max-height:42dvh;object-fit:contain;border-radius:18px;back
             await A.net.join(saved.code, saved);
           }
           toast('رجّعنا جلستك القديمة 🔁');
-          return;
-        }catch(err){ console.warn(err); A.net=null; A.host=null; A.client=null; }
+        }catch(err){ console.warn(err); A.net?.destroy(); A.net=null; A.host=null; A.client=null; }
       }
-      route();
     })();
     window.addEventListener('hashchange', route);
   </script>
