@@ -105,7 +105,7 @@ img.media{width:100%;max-height:42dvh;object-fit:contain;border-radius:18px;back
       {id:'g001',category:'معلومات عامة',question:'أطول نهر في العالم؟',answer:'النيل',difficulty:'سهل'}
     ];
     let cache = null;
-    async function loadBank(){ if(cache) return cache; const overridden = store.get(BANK, null); if(Array.isArray(overridden) && overridden.length){ cache = overridden; return cache; } try{ const r = await fetch('questions.json'); if(!r.ok) throw 0; const data = await r.json(); if(!Array.isArray(data) || !data.length) throw 0; cache = data; }catch{ cache = MINI; toast('مستخدمين بنك أسئلة افتراضي (ممكن تضيف من الإدارة)'); } return cache; }
+    async function loadBank(){ if(cache) return cache; const overridden = store.get(BANK, null); if(Array.isArray(overridden) && overridden.length){ cache = overridden; return cache; } try{ const r = await fetch('questions.json?v=2', { cache: 'no-store' }); if(!r.ok) throw 0; const data = await r.json(); if(!Array.isArray(data) || !data.length) throw 0; cache = data; }catch{ cache = MINI; toast('مستخدمين بنك أسئلة افتراضي (ممكن تضيف من الإدارة)'); } return cache; }
     const getBank = () => cache ?? MINI;
     function saveBank(list){ const clean = list.filter(q => q.id && q.category && q.question && (q.answer || q.word)); cache = clean; store.set(BANK, clean); return clean; }
     function resetBank(){ store.del(BANK); cache = null; return loadBank(); }
