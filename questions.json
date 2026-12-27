@@ -53,7 +53,8 @@
     "category": "معلومات كورة",
     "question": "مين أكتر لاعب كسب الكرة الدهبية؟",
     "answer": "ليونيل ميسي",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/messi.jpg"
   },
   {
     "id": "k004",
@@ -67,42 +68,48 @@
     "category": "معلومات كورة",
     "question": "مين هداف دوري أبطال أوروبا التاريخي؟",
     "answer": "كريستيانو رونالدو",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/ronaldo.jpg"
   },
   {
     "id": "tr001",
     "category": "انتقالات لاعبين",
     "question": "لاعب مصري انتقل من روما لليفربول سنة 2017",
     "answer": "محمد صلاح",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/p001.jpg"
   },
   {
     "id": "tr002",
     "category": "انتقالات لاعبين",
     "question": "انتقل من برشلونة لباريس سان جيرمان سنة 2017 بـ 222 مليون يورو",
     "answer": "نيمار",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/neymar.jpg"
   },
   {
     "id": "tr003",
     "category": "انتقالات لاعبين",
     "question": "انتقل من ريال مدريد ليوفنتوس سنة 2018",
     "answer": "كريستيانو رونالدو",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/ronaldo.jpg"
   },
   {
     "id": "tr004",
     "category": "انتقالات لاعبين",
     "question": "انتقل من ليفربول لبرشلونة سنة 2018",
     "answer": "فيليب كوتينيو",
-    "difficulty": "متوسط"
+    "difficulty": "متوسط",
+    "answerImage": "players/coutinho.jpg"
   },
   {
     "id": "tr005",
     "category": "انتقالات لاعبين",
     "question": "انتقل من توتنهام لريال مدريد سنة 2013 كأغلى لاعب وقتها",
     "answer": "جاريث بيل",
-    "difficulty": "متوسط"
+    "difficulty": "متوسط",
+    "answerImage": "players/bale.jpg"
   },
   {
     "id": "p001",
@@ -110,7 +117,8 @@
     "question": "مين اللاعب ده؟",
     "image": "players/p001.jpg",
     "answer": "محمد صلاح",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/p001.jpg"
   },
   {
     "id": "p002",
@@ -118,7 +126,8 @@
     "question": "مين اللاعب ده؟",
     "image": "players/p002.jpg",
     "answer": "محمد أبو تريكة",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/p002.jpg"
   },
   {
     "id": "p003",
@@ -126,7 +135,8 @@
     "question": "مين اللاعب ده؟",
     "image": "players/p003.jpg",
     "answer": "أحمد حسن",
-    "difficulty": "متوسط"
+    "difficulty": "متوسط",
+    "answerImage": "players/p003.jpg"
   },
   {
     "id": "p004",
@@ -134,7 +144,8 @@
     "question": "مين اللاعب ده؟",
     "image": "players/p004.jpg",
     "answer": "كيليان مبابي",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/p004.jpg"
   },
   {
     "id": "p005",
@@ -142,7 +153,8 @@
     "question": "مين اللاعب ده؟",
     "image": "players/p005.jpg",
     "answer": "عصام الحضري",
-    "difficulty": "سهل"
+    "difficulty": "سهل",
+    "answerImage": "players/p005.jpg"
   },
   {
     "id": "l001",

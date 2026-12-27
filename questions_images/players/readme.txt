@@ -1,1 +1,11 @@
-players
+Player photos sourced from Wikimedia Commons:
+- p001.jpg: Mohamed_Salah (Wikimedia Commons (see Wikipedia summary))
+- p002.jpg: Mohamed_Aboutrika (Wikimedia Commons (see Wikipedia summary))
+- p003.jpg (converted to JPEG from PNG): File:أحمد حسن لاعب المنتخب المصري (cropped).png (CC BY 3.0)
+- p004.jpg: Kylian_Mbappé (Wikimedia Commons (see Wikipedia summary))
+- p005.jpg: Essam_El-Hadary (Wikimedia Commons (see Wikipedia summary))
+- messi.jpg: Lionel_Messi (Wikimedia Commons (see Wikipedia summary))
+- ronaldo.jpg: Cristiano_Ronaldo (Wikimedia Commons (see Wikipedia summary))
+- neymar.jpg: Neymar (Wikimedia Commons (see Wikipedia summary))
+- coutinho.jpg: Philippe_Coutinho (Wikimedia Commons (see Wikipedia summary))
+- bale.jpg: Gareth_Bale (Wikimedia Commons (see Wikipedia summary))
